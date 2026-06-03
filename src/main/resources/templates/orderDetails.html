@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Order Details</title></head>
+<body>
+<h1>Order Details</h1>
+
+<div>
+    <p>Order ID: <span th:text="${order.id}"></span></p>
+    <p>Total:<span th:text="${'$'+ order.totalAmount}"></span></p>
+</div>
+<div th:if="${#lists.isEmpty(order.products)}">
+    <p>No items found in this order.</p>
+</div>
+
+<table>
+    <tr th:each="product : ${order.products}">
+        <td th:text="${product.title}"></td>
+        <td th:text="${product.id}"></td>
+        <td th:text="${product.price}"></td>
+
+    </tr>
+
+</table>
+<br/>
+
+<a th:href="@{/books}">Back to Store</a>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Add Magazine</title></head>
+<body>
+<h1>Add New Magazine </h1>
+<form th:action="@{/magazines/add}" th:object="${magazine}" method="post">
+    <!-- CRITICAL: This line preserves the ID during the edit -->
+    <input type="hidden" th:field="${magazine.id}" />
+    <label>Title: <input type="text" th:field="${magazine.title}" required /></label><br/>
+    <label>Copies: <input type="text" th:field="${mgazine.copies}" required /></label><br/>
+    <label>Price: <input type="number" step="0.01" th:field="${magazine.price}" required /></label><br/>
+    <label>Actions: <input type="number" th:field="${magazine.actions}" required /></label><br/>
+    <button type="submit">Save Magazine</button>
+</form>
+<a th:href="@{/magazines}">Back to List</a>
+</body>
+</html>
